@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>ROUTES & ROOTS</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+const user = localStorage.getItem("user");
+
+if(!user){
+window.location.href = "login.html";
+}
+</script>
+
+</head>
+
+<body>
+
+<header class="hero">
+<h1>🌍 ROUTES & ROOTS</h1>
+<p>Discover places through real travelers</p>
+</header>
+
+<div style="text-align:right; padding:10px 40px;">
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="search-box">
+
+<input type="text" id="placeInput" placeholder="Search a place">
+
+<button onclick="searchPlace()">Search</button>
+
+<select id="filterCategory" onchange="searchPlace()">
+<option value="">All Categories</option>
+<option value="food">Food</option>
+<option value="temple">Temple</option>
+<option value="beach">Beach</option>
+<option value="viewpoint">View Point</option>
+</select>
+
+</div>
+
+<p class="hint">Search destinations shared by travelers</p>
+
+<div id="gallery" class="gallery"></div>
+
+<footer>
+<a href="upload.html">➕ Upload Your Photo</a>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+function logout(){
+localStorage.removeItem("user");
+window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

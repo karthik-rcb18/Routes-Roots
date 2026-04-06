@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Photo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="upload-card">
+
+    <h2>📸 Upload Travel Photo</h2>
+    <p class="hint">Add a photo with place, spot, category and caption</p>
+
+
+    <!-- Place Name -->
+    <input
+      type="text"
+      id="placeName"
+      placeholder="Enter city/place (e.g. Nellore)"
+      required
+    >
+
+
+    <!-- Spot Name (NEW) -->
+    <input
+      type="text"
+      id="spotName"
+      placeholder="Enter specific spot (e.g. Mypadu Beach)"
+      required
+    >
+
+
+    <!-- Category -->
+    <select id="category" required>
+      <option value="">Select Category</option>
+      <option value="famous">Famous Places</option>
+      <option value="food">Food Spots</option>
+      <option value="beach">Beaches</option>
+      <option value="temple">Temples</option>
+      <option value="viewpoint">View Points</option>
+    </select>
+
+
+    <!-- Caption -->
+    <input
+      type="text"
+      id="caption"
+      placeholder="Caption (optional)"
+    >
+
+
+    <!-- Image Upload -->
+    <input
+      type="file"
+      id="photo"
+      accept="image/*"
+      required
+    >
+
+
+    <!-- Upload Button -->
+    <button type="button" onclick="uploadPhoto()">
+      Upload
+    </button>
+
+
+    <!-- Status -->
+    <p id="status"></p>
+
+
+    <!-- Back -->
+    <a href="index.html">← Back to Home</a>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

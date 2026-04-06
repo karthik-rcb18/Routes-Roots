@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+</head>
+
+<body>
+
+<h2>Create Account</h2>
+
+<input type="text" id="username" placeholder="Username">
+<br><br>
+
+<input type="password" id="password" placeholder="Password">
+<br><br>
+
+<button onclick="signup()">Sign Up</button>
+
+<p>Already have account?</p>
+<a href="login.html">Login</a>
+
+<script>
+
+async function signup(){
+
+const username=document.getElementById("username").value;
+const password=document.getElementById("password").value;
+
+const response = await fetch("http://localhost:5000/auth/signup",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({username,password})
+});
+
+const data = await response.json();
+
+alert(data.message);
+
+if(data.message==="Signup successful"){
+window.location.href="login.html";
+}
+
+}
+
+</script>
+
+</body>
+</html>

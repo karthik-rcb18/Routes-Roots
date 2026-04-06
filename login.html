@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Routes & Roots Login</title>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+font-family:Segoe UI;
+background:#f4f6f8;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+text-align:center;
+width:300px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+background:#0077ff;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🌍 ROUTES & ROOTS</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Sign In</button>
+
+<p>New user?</p>
+
+<button onclick="signup()">Sign Up</button>
+
+</div>
+
+
+<script>
+
+async function login(){
+
+const username=document.getElementById("username").value;
+const password=document.getElementById("password").value;
+
+if(!username || !password){
+alert("Enter username and password");
+return;
+}
+
+try{
+
+const response = await fetch("http://localhost:5000/auth/login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+username:username,
+password:password
+})
+
+});
+
+const data = await response.json();
+
+if(data.message==="Login successful"){
+
+localStorage.setItem("user",username);
+
+window.location.href="index.html";
+
+}else{
+
+alert(data.message);
+
+}
+
+}catch(error){
+
+alert("Server not running");
+
+}
+
+}
+
+
+
+async function signup(){
+
+const username=document.getElementById("username").value;
+const password=document.getElementById("password").value;
+
+if(!username || !password){
+alert("Enter username and password");
+return;
+}
+
+try{
+
+const response = await fetch("http://localhost:5000/auth/signup",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+username:username,
+password:password
+})
+
+});
+
+const data = await response.json();
+
+alert(data.message);
+
+}catch(error){
+
+alert("Server not running");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
